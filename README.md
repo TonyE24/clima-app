@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Clima Claro
 
-## Getting Started
+Aplicación web responsive para consultar el clima actual de una ciudad, guardar
+ciudades favoritas en el navegador y conocer las fuentes de datos utilizadas.
 
-First, run the development server:
+## Funcionalidades
+
+- Búsqueda de ciudades desde la página de inicio.
+- Consulta de condiciones actuales mediante Open-Meteo.
+- Estados de carga y mensajes de error para búsquedas inválidas o fallidas.
+- Guardado y eliminación de ciudades favoritas en el almacenamiento local del
+  navegador.
+- Páginas de Inicio, Buscar, Favoritos y Acerca de.
+
+## Tecnologías
+
+- Next.js 16 con App Router
+- React y TypeScript
+- Tailwind CSS
+- Open-Meteo Geocoding API y Weather Forecast API
+
+## Requisitos
+
+- Node.js 20.9.0 o posterior
+- npm
+
+## Instalación y uso
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000) en el navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Rutas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Ruta | Descripción |
+| --- | --- |
+| `/` | Página inicial y búsqueda de ciudades |
+| `/buscar?ciudad=Madrid` | Resultado de la búsqueda meteorológica |
+| `/favoritos` | Ciudades favoritas guardadas en este navegador |
+| `/acerca-de` | Información sobre la aplicación y sus fuentes |
+| `/api/clima?ciudad=Madrid` | Route Handler que consulta ubicación y clima |
 
-## Learn More
+## API y variables de entorno
 
-To learn more about Next.js, take a look at the following resources:
+La aplicación consulta Open-Meteo desde el Route Handler `/api/clima`. El
+servicio público seleccionado no requiere una clave API, por lo que actualmente
+no se necesitan variables de entorno ni un archivo `.env.local`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+El archivo [`.env.example`](./.env.example) documenta esta decisión. Si en el
+futuro se añade una API que requiera credenciales, define sus variables en
+`.env.local`, documenta sus nombres en `.env.example` y no publiques los valores
+secretos.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open-Meteo y GeoNames se atribuyen en los resultados meteorológicos. Los datos
+se ofrecen bajo la licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+El uso gratuito de Open-Meteo está destinado a proyectos no comerciales y sujeto
+a sus [condiciones de uso](https://open-meteo.com/en/terms).
 
-## Deploy on Vercel
+## Comandos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run dev    # Servidor de desarrollo
+npm run lint   # Revisión de código
+npm run build  # Compilación de producción
+npm run start  # Ejecutar la compilación de producción
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Despliegue
+
+La aplicación todavía no está desplegada. Después de publicarla en Vercel u
+otra plataforma, añade aquí la URL pública.
+
+## Proceso de Vibe Coding
+
+Consulta [VIBE_CODING.md](./VIBE_CODING.md) para ver los prompts principales,
+las decisiones técnicas, las iteraciones y los problemas resueltos.
+
+## Repositorio
+
+Los cambios están registrados en Git local. El repositorio público de GitHub
+todavía está pendiente de crear y enlazar.
