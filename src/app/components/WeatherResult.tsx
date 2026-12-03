@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { isWeatherData, type WeatherData } from "../types/weather";
+import { useFavorites } from "./FavoritesProvider";
 
 type WeatherState =
   | { status: "loading" }
@@ -53,6 +54,7 @@ function getErrorMessage(payload: unknown) {
 }
 
 export default function WeatherResult({ city }: { city: string }) {
+  const { favorites, isLoaded, storageError, toggleFavorite } = useFavorites();
   const [weatherState, setWeatherState] = useState<WeatherState>({
     status: "loading",
   });
@@ -122,6 +124,18 @@ export default function WeatherResult({ city }: { city: string }) {
   }
 
   const { location, current } = weatherState.data;
+  const favoriteQuery = [location.name, location.country]
+    .filter((part): part is string => Boolean(part))
+    .join(", ");
+  const favoriteCity = {
+    name: location.name,
+    query: favoriteQuery,
+    region: location.region,
+    country: location.country,
+  };
+  const isFavorite = favorites.some(
+    (favorite) => favorite.query.toLowerCase() === favoriteQuery.toLowerCase(),
+  );
   const locationDetails = [location.region, location.country]
     .filter((part): part is string => Boolean(part))
     .join(", ");
@@ -142,11 +156,31 @@ export default function WeatherResult({ city }: { city: string }) {
               "Condición no disponible"}
           </p>
         </div>
-        <p className="text-5xl font-bold tracking-tight text-slate-950">
-          {Math.round(current.temperatureC)}°
-          <span className="text-2xl text-slate-500">C</span>
-        </p>
+        <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
+          <p className="text-5xl font-bold tracking-tight text-slate-950">
+            {Math.round(current.temperatureC)}°
+            <span className="text-2xl text-slate-500">C</span>
+          </p>
+          <button
+            type="button"
+            aria-pressed={isFavorite}
+            disabled={!isLoaded}
+            onClick={() => toggleFavorite(favoriteCity)}
+            className="min-h-10 rounded-lg border border-sky-200 bg-white px-3 py-2 text-sm font-semibold text-sky-800 transition-colors hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 disabled:cursor-wait disabled:opacity-60"
+          >
+            {isFavorite ? "Quitar de favoritos" : "Guardar en favoritos"}
+          </button>
+        </div>
       </div>
+
+      {storageError && (
+        <p
+          role="alert"
+          className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+        >
+          {storageError}
+        </p>
+      )}
 
       <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-sky-100 pt-5 sm:grid-cols-4">
         <div>
