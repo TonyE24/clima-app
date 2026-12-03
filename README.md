@@ -70,8 +70,8 @@ npm run start  # Ejecutar la compilación de producción
 
 ## Despliegue
 
-La aplicación todavía no está desplegada. Después de publicarla en Vercel u
-otra plataforma, añade aquí la URL pública.
+La aplicación está desplegada en Vercel:
+[https://clima-app-jet.vercel.app/](https://clima-app-jet.vercel.app/).
 
 ## Proceso de Vibe Coding
 
@@ -80,5 +80,5 @@ las decisiones técnicas, las iteraciones y los problemas resueltos.
 
 ## Repositorio
 
-Los cambios están registrados en Git local. El repositorio público de GitHub
-todavía está pendiente de crear y enlazar.
+El código fuente está disponible en el repositorio público de
+[GitHub](https://github.com/TonyE24/clima-app).

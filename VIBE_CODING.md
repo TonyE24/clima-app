@@ -100,8 +100,9 @@ utilizando un asistente de IA para generar y revisar cambios iterativos.
 - `funcionalidad: consultar el clima con Open-Meteo`
 - `funcionalidad: añadir favoritos y página informativa`
 - `documentación: documentar instalación y proceso de Vibe Coding`
+- `documentación: registrar enlaces de GitHub y despliegue`
 
-## Pendiente
+## Repositorio y despliegue
 
-Crear y publicar el repositorio público en GitHub, desplegar la aplicación y
-añadir aquí las URL finales. No se inventaron enlaces de publicación.
+- Repositorio público: <https://github.com/TonyE24/clima-app>
+- Aplicación en producción: <https://clima-app-jet.vercel.app/>
