@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import WeatherResult from "../components/WeatherResult";
 
 type SearchPageProps = {
   searchParams: Promise<{ ciudad?: string | string[] }>;
@@ -58,10 +59,7 @@ async function SearchContent({ searchParams }: SearchPageProps) {
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
             {city}
           </h1>
-          <p className="mt-4 text-base leading-7 text-slate-600">
-            La búsqueda está lista. La información del clima estará disponible
-            cuando conectemos una fuente meteorológica.
-          </p>
+          <WeatherResult city={city} />
         </>
       ) : (
         <>
